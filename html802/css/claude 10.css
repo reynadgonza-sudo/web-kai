@@ -1,0 +1,576 @@
+/* =========================================================
+   Jual Beli Kereta - Modern Blue Minimalist UI
+   Dipakai bersama: index.html, tentang.html, kontak.html
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+/* ---------- Variabel desain ---------- */
+:root {
+    --primary: #1677D2;
+    --navy: #172B4D;
+    --gray: #64748B;
+    --bg: #F5F8FC;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+
+    --radius-card: 16px;
+    --radius-button: 12px;
+    --shadow: 0 2px 12px rgba(23, 43, 77, 0.06);
+    --shadow-hover: 0 8px 24px rgba(23, 43, 77, 0.10);
+    --transition: 0.2s ease;
+    --space: 24px;
+    --container: 1120px;
+}
+
+/* ---------- Dasar ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--navy);
+    background: var(--bg);
+}
+
+/* ---------- Tipografi ---------- */
+h1,
+h2 {
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+h1 {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+}
+
+h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+    margin-bottom: 12px;
+}
+
+/* Subjudul di dalam section */
+section h1,
+section h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+p {
+    color: var(--gray);
+}
+
+/* ---------- Link ---------- */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition), background-color var(--transition),
+                box-shadow var(--transition), transform var(--transition);
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ---------- Header: logo/judul, gambar, navigasi ---------- */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px var(--space);
+    padding: 20px max(var(--space), calc((100% - var(--container)) / 2));
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    font-size: 1.35rem;
+}
+
+/* Gambar header (hanya di beranda) tampil sebagai banner */
+header img {
+    order: 3;
+    width: 100%;
+    height: clamp(180px, 32vw, 360px);
+    object-fit: cover;
+    border-radius: var(--radius-card);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--navy);
+    border-radius: var(--radius-button);
+}
+
+nav a:hover {
+    color: var(--primary);
+    background: var(--bg);
+}
+
+/* ---------- Konten utama (container) ---------- */
+main {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: start;
+    gap: var(--space);
+    flex: 1;
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--space));
+    margin: 0 auto;
+    padding: 48px var(--space);
+}
+
+main > * {
+    grid-column: 1 / -1;
+}
+
+main > h1,
+main > h1 + p {
+    text-align: center;
+}
+
+main > h1 + p {
+    font-size: 1.1rem;
+}
+
+main > h2 {
+    margin-bottom: 0;
+}
+
+/* Paragraf di atas background memakai navy agar kontras */
+main > p {
+    color: var(--navy);
+}
+
+/* ---------- Tombol ---------- */
+main > a,
+section p a {
+    display: inline-block;
+    padding: 12px 24px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--white);
+    background: var(--primary);
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow);
+}
+
+main > a {
+    justify-self: center;
+}
+
+main > a:hover,
+section p a:hover {
+    color: var(--white);
+    background: var(--navy);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* ---------- Card ---------- */
+section,
+main > ul,
+#keunggulan > ol {
+    padding: var(--space);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+}
+
+section {
+    min-width: 0;
+    scroll-margin-top: var(--space);
+}
+
+section > * + * {
+    margin-top: 16px;
+}
+
+/* Paragraf kosong tidak memakan ruang */
+p:empty {
+    display: none;
+}
+
+/* Di beranda, section keunggulan membungkus section lainnya */
+#keunggulan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space);
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+#keunggulan > * {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+#keunggulan > h2 {
+    margin-bottom: -8px;
+}
+
+#keunggulan > #satu,
+#keunggulan > #dua,
+#keunggulan > #tiga {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+#keunggulan > #satu:hover,
+#keunggulan > #dua:hover,
+#keunggulan > #tiga:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+}
+
+#satu h2,
+#dua h2,
+#tiga h2 {
+    margin-bottom: 0;
+}
+
+/* Jarak isi card gambar cukup diatur oleh gap */
+#satu > * + *,
+#dua > * + *,
+#tiga > * + * {
+    margin-top: 0;
+}
+
+/* ---------- Gambar ---------- */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+section img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-button);
+}
+
+/* ---------- Video dan peta ---------- */
+iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: var(--radius-button);
+}
+
+iframe[title] {
+    max-width: 720px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+iframe[loading] {
+    height: clamp(260px, 45vw, 450px);
+}
+
+/* ---------- Tabel ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th,
+td {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+}
+
+th {
+    font-weight: 600;
+    text-align: left;
+    background: var(--bg);
+}
+
+tbody tr {
+    transition: background-color var(--transition);
+}
+
+tbody tr:hover {
+    background: var(--bg);
+}
+
+/* ---------- Form ---------- */
+label {
+    cursor: pointer;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+/* Jarak antarkolom diatur lewat margin, bukan <br> */
+form br {
+    display: none;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--navy);
+    background: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: var(--radius-button);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 119, 210, 0.2);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: -3px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+button {
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-button);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: background-color var(--transition), box-shadow var(--transition),
+                transform var(--transition);
+}
+
+button:hover {
+    background: var(--navy);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+fieldset {
+    min-width: 0;
+    padding: 12px 16px 16px;
+    line-height: 2.2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+}
+
+legend {
+    padding: 0 8px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+fieldset p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ---------- List ---------- */
+ol,
+ul {
+    list-style-position: inside;
+}
+
+li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+li::marker {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 32px var(--space);
+    text-align: center;
+    font-size: 0.9rem;
+    background: var(--navy);
+}
+
+footer p {
+    color: var(--border);
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+footer a:hover {
+    color: var(--border);
+}
+
+footer a:focus-visible {
+    outline-color: var(--white);
+}
+
+/* ---------- Laptop ---------- */
+@media (max-width: 1199px) {
+    main {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    #keunggulan {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #keunggulan > #tiga {
+        grid-column: 1 / -1;
+    }
+
+    #tiga img {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 600px) {
+    :root {
+        --space: 16px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    #keunggulan > #satu,
+    #keunggulan > #dua {
+        grid-column: 1 / -1;
+    }
+
+    #tiga img {
+        aspect-ratio: 4 / 3;
+    }
+
+    main > a {
+        justify-self: stretch;
+    }
+
+    li {
+        overflow-wrap: anywhere;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* ---------- Aksesibilitas: kurangi gerakan ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    a,
+    button,
+    #keunggulan > #satu,
+    #keunggulan > #dua,
+    #keunggulan > #tiga {
+        transition: none;
+    }
+}

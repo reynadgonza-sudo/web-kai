@@ -1,0 +1,666 @@
+/* ============================================================
+   FONT IMPORT
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #172B4D;
+  background-color: #F5F8FC;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: #172B4D;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: #172B4D;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  color: #64748B;
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: #1677D2;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a:hover {
+  color: #0d5aa7;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 1.25rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1677D2;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Logo image in header (index.html only) */
+header img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #E2E8F0;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #64748B;
+  text-transform: capitalize;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+  color: #1677D2;
+  background-color: #EEF5FD;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem;
+}
+
+main > h1 {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+}
+
+main > p {
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin-bottom: 1.25rem;
+}
+
+/* Primary CTA link inside main (index.html) */
+main > a {
+  display: inline-block;
+  background-color: #1677D2;
+  color: #FFFFFF;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(22, 119, 210, 0.25);
+  margin-bottom: 2.5rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+main > a:hover {
+  background-color: #0d5aa7;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(22, 119, 210, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   SECTIONS (Cards)
+   ============================================================ */
+section {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 1px 3px rgba(23, 43, 77, 0.04), 0 4px 12px rgba(23, 43, 77, 0.03);
+}
+
+section h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #172B4D;
+  margin-bottom: 0.75rem;
+}
+
+section h2 {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+section p {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   LISTS
+   ============================================================ */
+ol,
+ul {
+  padding-left: 1.4rem;
+  color: #64748B;
+}
+
+ol li,
+ul li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+ol li::marker {
+  color: #1677D2;
+  font-weight: 600;
+}
+
+ul li::marker {
+  color: #1677D2;
+}
+
+/* Contact info list (kontak.html) */
+section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+section ul li {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+section ul li:last-child {
+  border-bottom: none;
+}
+
+section ul li:hover {
+  background-color: #F5F8FC;
+}
+
+/* ============================================================
+   TABLE (tentang.html)
+   ============================================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  border: none; /* overrides the inline border="1" gracefully */
+}
+
+thead {
+  background-color: #F5F8FC;
+}
+
+th {
+  font-weight: 600;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  color: #172B4D;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+td {
+  padding: 0.85rem 1rem;
+  color: #64748B;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #F5F8FC;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================================================
+   FORMS (kontak.html)
+   ============================================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 520px;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #172B4D;
+  margin-bottom: 0.1rem;
+  display: block;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #172B4D;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  border-color: #1677D2;
+  box-shadow: 0 0 0 3px rgba(22, 119, 210, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #1677D2;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(22, 119, 210, 0.25);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #0d5aa7;
+  box-shadow: 0 4px 14px rgba(22, 119, 210, 0.35);
+  transform: translateY(-1px);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   FIELDSET / RADIO / CHECKBOX (kontak.html)
+   ============================================================ */
+fieldset {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  background-color: #FFFFFF;
+}
+
+legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #172B4D;
+  padding: 0 0.5rem;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #1677D2;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+  cursor: pointer;
+}
+
+fieldset label {
+  display: inline;
+  font-weight: 400;
+  color: #64748B;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+fieldset br {
+  line-height: 2;
+}
+
+/* ============================================================
+   IFRAME (youtube & maps)
+   ============================================================ */
+iframe {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(23, 43, 77, 0.04);
+}
+
+/* Override fixed inline width/height on the YouTube iframe */
+section iframe[width] {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Override fixed inline dimensions on the Google Maps iframe */
+section iframe[src*="google.com/maps"] {
+  width: 100%;
+  max-width: 600px;
+  height: 380px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background-color: #172B4D;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1.75rem 2rem;
+  margin-top: 1rem;
+}
+
+footer p {
+  color: #94A3B8;
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+}
+
+footer a {
+  color: #7FB8F0;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================
+   RESPONSIVE — LAPTOP / TABLET
+   ============================================================ */
+@media (max-width: 1024px) {
+  header,
+  main {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  h1,
+  main > h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  nav {
+    margin-left: 0;
+    width: 100%;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  main {
+    padding-top: 1.75rem;
+    padding-bottom: 2rem;
+  }
+
+  main > h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  section {
+    padding: 1.25rem 1.25rem;
+    border-radius: 14px;
+  }
+
+  section iframe[width] {
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — SMARTPHONE
+   ============================================================ */
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  header {
+    padding: 1rem 1rem;
+  }
+
+  header h1 {
+    font-size: 1.15rem;
+  }
+
+  header img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  nav {
+    gap: 0.15rem;
+  }
+
+  nav a {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  main {
+    padding: 1.25rem 1rem 1.75rem;
+  }
+
+  main > h1 {
+    font-size: 1.3rem;
+  }
+
+  main > a {
+    width: 100%;
+    text-align: center;
+    padding: 0.7rem 1rem;
+  }
+
+  section {
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  section img {
+    border-radius: 10px;
+  }
+
+  ol,
+  ul {
+    padding-left: 1.15rem;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead tr {
+    display: none;
+  }
+
+  tbody tr {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background-color: #FFFFFF;
+  }
+
+  td {
+    border-bottom: none;
+    padding: 0.4rem 0.5rem;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: #172B4D;
+  }
+
+  section iframe[src*="google.com/maps"] {
+    height: 260px;
+  }
+
+  form {
+    max-width: 100%;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+  }
+
+  footer {
+    padding: 1.25rem 1rem;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY / FOCUS
+   ============================================================ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #1677D2;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

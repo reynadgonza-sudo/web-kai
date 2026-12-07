@@ -1,0 +1,411 @@
+/* ============================================
+   MODERN BLUE MINIMALIST UI - STYLE.CSS
+   ============================================ */
+
+/* 1. IMPORT FONT INTER */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* 2. RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Palet Warna */
+    --primary-blue: #1677D2;
+    --dark-navy: #172B4D;
+    --secondary-gray: #64748B;
+    --background: #F5F8FC;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    
+    /* Shadow */
+    --shadow-sm: 0 1px 3px rgba(23, 43, 77, 0.08);
+    --shadow-md: 0 4px 6px -1px rgba(23, 43, 77, 0.08), 0 2px 4px -1px rgba(23, 43, 77, 0.04);
+    
+    /* Border Radius */
+    --radius-card: 16px;
+    --radius-button: 12px;
+    
+    /* Transisi */
+    --transition: all 0.2s ease-in-out;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--dark-navy);
+    background-color: var(--background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. TYPOGRAFI */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--dark-navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.25rem; letter-spacing: -0.025em; }
+h2 { font-size: 1.75rem; letter-spacing: -0.015em; }
+h3 { font-size: 1.375rem; }
+
+p {
+    font-weight: 400;
+    color: var(--secondary-gray);
+    margin-bottom: 1rem;
+    max-width: 65ch;
+}
+
+a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--dark-navy);
+    text-decoration: underline;
+}
+
+ul, ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    color: var(--secondary-gray);
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* 4. LAYOUT & CONTAINER */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+section {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+section:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* 5. HEADER & NAVIGATION */
+header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-navy);
+}
+
+header img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-md);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.625rem 1.25rem;
+    color: var(--secondary-gray);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-button);
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: var(--background);
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+nav a[href^="#"] {
+    color: var(--primary-blue);
+}
+
+/* 6. COMPONENTS */
+
+/* Button Style */
+main > a,
+section a:not(nav a),
+button[type="submit"] {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    margin-top: 0.5rem;
+}
+
+main > a:hover,
+section a:not(nav a):hover,
+button[type="submit"]:hover {
+    background-color: var(--dark-navy);
+    color: var(--white);
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Link dalam konten (non-button) */
+p a, li a {
+    color: var(--primary-blue);
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    display: inline;
+}
+
+p a:hover, li a:hover {
+    text-decoration: underline;
+    background: none;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 7. TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background-color: var(--white);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+thead {
+    background-color: var(--background);
+}
+
+th {
+    font-weight: 700;
+    color: var(--dark-navy);
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.9375rem;
+}
+
+td {
+    padding: 1rem;
+    color: var(--secondary-gray);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: var(--background);
+}
+
+/* 8. FORM & INPUT */
+form {
+    margin: 1.5rem 0;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-navy);
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-button);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
+    color: var(--dark-navy);
+    background-color: var(--white);
+    transition: var(--transition);
+    margin-bottom: 1rem;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(22, 119, 210, 0.1);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Radio & Checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 0.5rem;
+    accent-color: var(--primary-blue);
+    width: 1rem;
+    height: 1rem;
+}
+
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline;
+    font-weight: 400;
+    color: var(--secondary-gray);
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+/* Fieldset */
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    background-color: var(--background);
+}
+
+legend {
+    font-weight: 600;
+    color: var(--dark-navy);
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+}
+
+/* 9. IFRAME */
+iframe {
+    max-width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-md);
+    margin: 1rem 0;
+    border: none;
+}
+
+/* 10. IMAGES */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-md);
+    display: block;
+    margin: 1rem 0;
+}
+
+/* 11. FOOTER */
+footer {
+    background-color: var(--dark-navy);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+
+footer p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+footer a {
+    color: var(--white);
+    font-weight: 600;
+}
+
+footer a:hover {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+/* 12. RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    h1 { font-size: 1.875rem; }
+    h2 { font-size: 1.5rem; }
+    
+    header { padding: 1rem 1.5rem; }
+    header h1 { font-size: 1.25rem; }
+    
+    nav { gap: 0.25rem; }
+    nav a { padding: 0.5rem 1rem; font-size: 0.875rem; }
+    
+    main { padding: 2rem 1rem; }
+    section { padding: 1.5rem; margin-bottom: 1.5rem; }
+    
+    main > a,
+    section a:not(nav a),
+    button[type="submit"] {
+        width: 100%;
+        text-align: center;
+    }
+    
+    table { font-size: 0.875rem; }
+    th, td { padding: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+    body { font-size: 15px; }
+    h1 { font-size: 1.625rem; }
+    h2 { font-size: 1.375rem; }
+    
+    header { padding: 1rem; text-align: center; }
+    nav { justify-content: center; margin-top: 0.5rem; }
+    nav a { font-size: 0.8125rem; padding: 0.5rem 0.875rem; }
+    
+    main { padding: 1.5rem 1rem; }
+    section { padding: 1.25rem; border-radius: 12px; }
+    
+    img, iframe { border-radius: 8px; }
+    fieldset { padding: 1rem; }
+}

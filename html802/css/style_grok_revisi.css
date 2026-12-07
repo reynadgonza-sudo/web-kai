@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-blue: #1677D2;
+    --dark-navy: #172B4D;
+    --secondary-gray: #64748B;
+    --background: #F5F8FC;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --blue-light: #EAF3FC;
+    --shadow: 0 10px 30px rgba(23, 43, 77, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--dark-navy);
+    background:
+        radial-gradient(circle at 10% 0%, rgba(22, 119, 210, 0.07), transparent 28rem),
+        var(--background);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Bagian header */
+header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 32px 20px 26px;
+    overflow: hidden;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 22px rgba(23, 43, 77, 0.05);
+}
+
+header::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--dark-navy), var(--primary-blue));
+    content: "";
+}
+
+header h1 {
+    margin: 0;
+    color: var(--dark-navy);
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+    text-align: center;
+}
+
+header > img {
+    display: block;
+    width: 122px;
+    max-width: 100%;
+    height: 78px;
+    padding: 5px;
+    object-fit: contain;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* Navigasi */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 9px 16px;
+    color: var(--secondary-gray);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--primary-blue);
+    background: var(--blue-light);
+    border-color: #D5E8FA;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* Konten utama */
+main {
+    width: min(100% - 40px, 1040px);
+    min-height: 55vh;
+    margin: 42px auto;
+    padding: 36px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+main > h1,
+main > h2 {
+    color: var(--dark-navy);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+main > h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+    letter-spacing: -0.035em;
+}
+
+main > h2 {
+    margin-top: 0;
+    font-size: 1.55rem;
+}
+
+p {
+    margin: 0 0 18px;
+    color: var(--secondary-gray);
+}
+
+/* Section dan kartu konten */
+section {
+    margin-top: 30px;
+    padding: 26px;
+    background: linear-gradient(145deg, #FFFFFF, #FBFDFF);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(23, 43, 77, 0.035);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+section:hover {
+    box-shadow: 0 14px 34px rgba(22, 119, 210, 0.13);
+    transform: translateY(-2px);
+}
+
+section h2,
+section h3 {
+    margin: 0 0 14px;
+    color: var(--dark-navy);
+    font-weight: 700;
+}
+
+section h2 {
+    font-size: 1.45rem;
+}
+
+/* Tautan dan daftar */
+main a,
+footer a {
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+main a:hover,
+footer a:hover {
+    color: #0D5EAC;
+    text-decoration: underline;
+}
+
+ol,
+ul {
+    padding-left: 25px;
+    color: var(--secondary-gray);
+}
+
+li {
+    margin-bottom: 9px;
+    padding-left: 4px;
+}
+
+li::marker {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+/* Tabel produk */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--white);
+    background: var(--dark-navy);
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #F7FAFE;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Gambar */
+main img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+/* Video dan peta */
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 280px;
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* Formulir kontak */
+form {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+label,
+legend {
+    color: var(--dark-navy);
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--dark-navy);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(22, 119, 210, 0.12);
+}
+
+fieldset {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--secondary-gray);
+    font-weight: 400;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--primary-blue);
+}
+
+button,
+input[type="submit"] {
+    width: fit-content;
+    padding: 11px 22px;
+    color: var(--white);
+    background: var(--primary-blue);
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background: #0D5EAC;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    padding: 28px 20px;
+    background: linear-gradient(120deg, #172B4D, #214C78);
+    text-align: center;
+}
+
+footer p {
+    margin: 4px 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--white);
+}
+
+footer a:hover {
+    color: #B9DCFA;
+}
+
+/* Tampilan tablet */
+@media (max-width: 768px) {
+    header {
+        padding: 28px 16px 22px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 0.88rem;
+    }
+
+    main {
+        width: calc(100% - 32px);
+        margin: 28px auto;
+        padding: 28px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    iframe {
+        min-height: 240px;
+    }
+}
+
+/* Tampilan ponsel */
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+
+    header {
+        gap: 14px;
+        padding: 24px 12px 18px;
+    }
+
+    header h1 {
+        font-size: 1.42rem;
+    }
+
+    header > img {
+        width: 100px;
+        height: 66px;
+    }
+
+    nav {
+        gap: 3px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 0.8rem;
+    }
+
+    main {
+        width: calc(100% - 24px);
+        margin: 18px auto;
+        padding: 19px;
+        border-radius: 14px;
+    }
+
+    main > h1 {
+        font-size: 1.6rem;
+    }
+
+    main > h2,
+    section h2 {
+        font-size: 1.25rem;
+    }
+
+    section {
+        margin-top: 21px;
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    iframe {
+        min-height: 210px;
+    }
+
+    footer {
+        margin-top: 34px;
+        padding: 21px 14px;
+    }
+}
+
+/* Mengurangi animasi jika pengaturan perangkat memintanya */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
